@@ -1,0 +1,1020 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff8f5">
+<title>BLOOM</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg: #fff8f5;
+    --pink: #e8a7ae;
+    --dark: #34272a;
+    --muted: #917d7e;
+    --card: #ffffff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    padding-bottom: 85px;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #fff3f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    transition: opacity .8s, visibility .8s;
+}
+
+#intro .flower {
+    font-size: 85px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px) rotate(6deg); }
+}
+
+.intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 57px;
+    letter-spacing: 6px;
+    margin-top: 15px;
+}
+
+.intro-sub {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.primary {
+    border: none;
+    background: var(--dark);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 40px;
+    margin-top: 25px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+header {
+    padding: 23px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    letter-spacing: 4px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.header-note {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+main {
+    padding: 0 18px;
+}
+
+.hero {
+    height: 380px;
+    border-radius: 23px;
+    overflow: hidden;
+    position: relative;
+    background: #e8c9c5;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(20,10,10,.7));
+}
+
+.hero-content {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 22px;
+    color: white;
+}
+
+.hero-content small {
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 39px;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.hero-content p {
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.section {
+    margin-top: 35px;
+    scroll-margin-top: 15px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 27px;
+}
+
+.heading small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.categories {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    scrollbar-width: none;
+}
+
+.category {
+    white-space: nowrap;
+    padding: 10px 17px;
+    border: 1px solid #eee2df;
+    background: white;
+    color: var(--muted);
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.category.active {
+    background: var(--dark);
+    color: white;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 14px;
+}
+
+.flower-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 17px;
+    box-shadow: 0 4px 15px #5433330a;
+}
+
+.flower-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background: #f1e2de;
+}
+
+.flower-info {
+    padding: 12px;
+}
+
+.flower-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.flower-info p {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+    min-height: 30px;
+    margin-top: 6px;
+}
+
+.flower-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.add-btn {
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    background: #fae9e9;
+    color: #a05b68;
+    font-size: 21px;
+}
+
+.builder, .letter {
+    background: white;
+    padding: 19px;
+    border-radius: 19px;
+}
+
+.builder-empty {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.builder-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #f1e9e7;
+    font-size: 12px;
+}
+
+.counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.counter button {
+    border: none;
+    background: #fae9e9;
+    color: #995a65;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+}
+
+.total {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.field {
+    margin-top: 16px;
+}
+
+.field label {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.field input, .field textarea {
+    width: 100%;
+    border: 1px solid #eee2df;
+    border-radius: 11px;
+    padding: 13px;
+    outline: none;
+    background: #fffaf9;
+    color: var(--dark);
+    font-size: 13px;
+}
+
+.field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.preview {
+    margin-top: 20px;
+    padding: 22px;
+    background: #fff0ee;
+    border-radius: 14px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+.details {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    overflow-y: auto;
+    background: var(--bg);
+    padding: 20px;
+}
+
+.details img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.details h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.details p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.back {
+    border: none;
+    border-radius: 30px;
+    padding: 12px 17px;
+    background: white;
+    margin-bottom: 17px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    color: var(--muted);
+    padding: 40px 10px 35px;
+}
+
+nav {
+    position: fixed;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px 18px;
+    background: white;
+    border-top: 1px solid #f1e9e7;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+nav button span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+nav button.active {
+    color: #bd7781;
+}
+
+#toast {
+    position: fixed;
+    z-index: 90;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    color: white;
+    padding: 13px 19px;
+    border-radius: 30px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <div class="flower">🌷</div>
+    <div class="intro-title">BLOOM</div>
+    <div class="intro-sub">
+        An app dedicated to you only, Lidia.<br>
+        A little world made of flowers.
+    </div>
+    <button class="primary" id="enterBtn">
+        OPEN YOUR LITTLE WORLD ♡
+    </button>
+</div>
+
+<header>
+    <div class="logo">BLOOM<span>.</span></div>
+    <div class="header-note">Made with love ♡</div>
+</header>
+
+<main id="home">
+
+    <section class="hero">
+        <img
+            src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+            alt="Flowers">
+        <div class="hero-content">
+            <small>YOUR LITTLE FLOWER WORLD</small>
+            <h1>Flowers for you.</h1>
+            <p>Every flower has a story.</p>
+        </div>
+    </section>
+
+    <section class="section" id="flowersSection">
+
+        <div class="heading">
+            <h2>Explore flowers</h2>
+            <small>20 beautiful blooms</small>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="category active" data-category="All">All</button>
+            <button class="category" data-category="Romantic">Romantic</button>
+            <button class="category" data-category="Elegant">Elegant</button>
+            <button class="category" data-category="Sunny">Sunny</button>
+            <button class="category" data-category="Unique">Unique</button>
+        </div>
+
+        <div class="grid" id="flowerGrid"></div>
+
+    </section>
+
+    <section class="section" id="bouquetSection">
+        <div class="heading">
+            <h2>Create a bouquet</h2>
+            <small>Your own combination</small>
+        </div>
+
+        <div class="builder" id="builder">
+            <p class="builder-empty">
+                Your bouquet is waiting to be created.
+                Explore the flowers and add your favourites ♡
+            </p>
+        </div>
+    </section>
+
+    <section class="section" id="letterSection">
+        <div class="heading">
+            <h2>A little letter</h2>
+            <small>Something personal</small>
+        </div>
+
+        <div class="letter">
+            <h2 style="font-family:'Playfair Display';font-weight:400">
+                Write a little note ♡
+            </h2>
+
+            <div class="field">
+                <label>FROM</label>
+                <input id="sender" placeholder="Your name">
+            </div>
+
+            <div class="field">
+                <label>TO</label>
+                <input id="receiver" value="Lidia">
+            </div>
+
+            <div class="field">
+                <label>YOUR MESSAGE</label>
+                <textarea id="message" placeholder="Write something beautiful..."></textarea>
+            </div>
+
+            <button class="primary" id="previewBtn">
+                PREVIEW MY LETTER
+            </button>
+
+            <div id="letterPreview" class="preview hidden"></div>
+
+            <button class="primary hidden" id="shareBtn">
+                SHARE LETTER
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        Made for Lidia ♡
+        <p style="font-family:'DM Sans';font-size:10px;margin-top:8px">
+            A flower for every little moment.
+        </p>
+    </footer>
+
+</main>
+
+<div class="details hidden" id="details">
+    <button class="back" id="backBtn">← Back</button>
+    <img id="detailImage" src="" alt="Selected flower">
+    <h1 id="detailName"></h1>
+    <p id="detailDescription"></p>
+    <button class="primary" id="detailAdd">ADD TO BOUQUET +</button>
+</div>
+
+<nav>
+    <button class="active" data-target="home">
+        <span>⌂</span>Home
+    </button>
+    <button data-target="flowersSection">
+        <span>✿</span>Flowers
+    </button>
+    <button data-target="bouquetSection">
+        <span>❀</span>Bouquet
+    </button>
+    <button data-target="letterSection">
+        <span>♡</span>Letter
+    </button>
+</nav>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+
+const flowers = [
+    {
+        name:"Red Rose",
+        category:"Romantic",
+        emoji:"🌹",
+        image:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=700",
+        description:"A classic flower associated with love, affection and meaningful moments."
+    },
+    {
+        name:"Pink Rose",
+        category:"Romantic",
+        emoji:"🌸",
+        image:"https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=700",
+        description:"A gentle bloom representing appreciation, kindness and admiration."
+    },
+    {
+        name:"White Rose",
+        category:"Elegant",
+        emoji:"🤍",
+        image:"https://images.unsplash.com/photo-1548094967-e25a127d1a5e?w=700",
+        description:"A graceful flower known for its peaceful and timeless beauty."
+    },
+    {
+        name:"Sunflower",
+        category:"Sunny",
+        emoji:"🌻",
+        image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700",
+        description:"A bright flower that brings a cheerful feeling."
+    },
+    {
+        name:"Tulip",
+        category:"Elegant",
+        emoji:"🌷",
+        image:"https://images.unsplash.com/photo-1520763185298-1b434c919102?w=700",
+        description:"A simple yet elegant flower, perfect for expressing affection."
+    },
+    {
+        name:"White Tulip",
+        category:"Elegant",
+        emoji:"🤍",
+        image:"https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=700",
+        description:"A delicate flower with a clean and graceful appearance."
+    },
+    {
+        name:"Pink Tulip",
+        category:"Romantic",
+        emoji:"🌷",
+        image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700",
+        description:"A lovely bloom associated with happiness and caring feelings."
+    },
+    {
+        name:"Lily",
+        category:"Elegant",
+        emoji:"💮",
+        image:"https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=700",
+        description:"A sophisticated flower with an elegant shape."
+    },
+    {
+        name:"Orchid",
+        category:"Unique",
+        emoji:"🌺",
+        image:"https://images.unsplash.com/photo-1551524164-687a55dd1126?w=700",
+        description:"An elegant flower known for its distinctive beauty."
+    },
+    {
+        name:"Daisy",
+        category:"Sunny",
+        emoji:"🌼",
+        image:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700",
+        description:"A cheerful flower with a simple and charming appearance."
+    },
+    {
+        name:"Lavender",
+        category:"Unique",
+        emoji:"💜",
+        image:"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=700",
+        description:"A beautiful purple flower with a calming appearance."
+    },
+    {
+        name:"Peony",
+        category:"Romantic",
+        emoji:"🌸",
+        image:"https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=700",
+        description:"A full and soft bloom often associated with good wishes."
+    },
+    {
+        name:"Hydrangea",
+        category:"Unique",
+        emoji:"🩵",
+        image:"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700",
+        description:"A cluster of delicate little flowers forming one beautiful bloom."
+    },
+    {
+        name:"Carnation",
+        category:"Romantic",
+        emoji:"🌺",
+        image:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700",
+        description:"A ruffled flower with a long history of expressing affection."
+    },
+    {
+        name:"Baby's Breath",
+        category:"Elegant",
+        emoji:"🤍",
+        image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700",
+        description:"Tiny delicate blossoms that add softness to a bouquet."
+    },
+    {
+        name:"Gerbera",
+        category:"Sunny",
+        emoji:"🌼",
+        image:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700",
+        description:"A colourful flower with a cheerful appearance."
+    },
+    {
+        name:"Iris",
+        category:"Unique",
+        emoji:"💜",
+        image:"https://images.unsplash.com/photo-1499002238440-d264edd596ec?w=700",
+        description:"A distinctive flower with graceful petals."
+    },
+    {
+        name:"Cherry Blossom",
+        category:"Romantic",
+        emoji:"🌸",
+        image:"https://images.unsplash.com/photo-1522383225653-ed111181a951?w=700",
+        description:"A delicate seasonal bloom celebrated for its gentle beauty."
+    },
+    {
+        name:"Marigold",
+        category:"Sunny",
+        emoji:"🧡",
+        image:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700",
+        description:"A vibrant flower with warm colours and a joyful presence."
+    },
+    {
+        name:"Blue Hydrangea",
+        category:"Unique",
+        emoji:"🩵",
+        image:"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?w=700",
+        description:"A beautiful blue flower cluster that makes a bouquet stand out."
+    }
+];
+
+const quantities = {};
+let selectedFlower = null;
+let toastTimer;
+
+const grid = document.getElementById("flowerGrid");
+const builder = document.getElementById("builder");
+const details = document.getElementById("details");
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.remove("hidden");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+    }, 2200);
+}
+
+function renderFlowers(category = "All") {
+
+    const list = category === "All"
+        ? flowers
+        : flowers.filter(f => f.category === category);
+
+    grid.innerHTML = "";
+
+    list.forEach(f => {
+
+        const card = document.createElement("article");
+        card.className = "flower-card";
+
+        const img = document.createElement("img");
+        img.src = f.image;
+        img.alt = f.name;
+        img.loading = "lazy";
+
+        const info = document.createElement("div");
+        info.className = "flower-info";
+
+        const title = document.createElement("h3");
+        title.textContent = f.name;
+
+        const description = document.createElement("p");
+        description.textContent = f.description;
+
+        const bottom = document.createElement("div");
+        bottom.className = "flower-bottom";
+
+        const emoji = document.createElement("span");
+        emoji.textContent = f.emoji;
+
+        const add = document.createElement("button");
+        add.className = "add-btn";
+        add.textContent = "+";
+        add.setAttribute("aria-label", "View " + f.name);
+
+        add.addEventListener("click", () => openDetails(f));
+
+        bottom.append(emoji, add);
+        info.append(title, description, bottom);
+        card.append(img, info);
+        grid.append(card);
+    });
+}
+
+function openDetails(f) {
+
+    selectedFlower = f;
+
+    document.getElementById("detailImage").src = f.image;
+    document.getElementById("detailName").textContent = f.name;
+    document.getElementById("detailDescription").textContent = f.description;
+
+    details.classList.remove("hidden");
+}
+
+function closeDetails() {
+    details.classList.add("hidden");
+    selectedFlower = null;
+}
+
+function addFlower(name) {
+    quantities[name] = (quantities[name] || 0) + 1;
+    renderBuilder();
+    showToast(name + " added to your bouquet ♡");
+}
+
+function changeQuantity(name, amount) {
+
+    quantities[name] = Math.max(
+        0,
+        (quantities[name] || 0) + amount
+    );
+
+    if (quantities[name] === 0) {
+        delete quantities[name];
+    }
+
+    renderBuilder();
+}
+
+function renderBuilder() {
+
+    const selected = flowers.filter(
+        f => (quantities[f.name] || 0) > 0
+    );
+
+    if (selected.length === 0) {
+        builder.innerHTML = `
+            <p class="builder-empty">
+                Your bouquet is waiting to be created.
+                Explore the flowers and add your favourites ♡
+            </p>
+        `;
+        return;
+    }
+
+    builder.innerHTML = "";
+
+    selected.forEach(f => {
+
+        const row = document.createElement("div");
+        row.className = "builder-row";
+
+        const name = document.createElement("span");
+        name.textContent = f.emoji + " " + f.name;
+
+        const counter = document.createElement("div");
+        counter.className = "counter";
+
+        const minus = document.createElement("button");
+        minus.textContent = "−";
+        minus.addEventListener("click", () =>
+            changeQuantity(f.name, -1)
+        );
+
+        const count = document.createElement("span");
+        count.textContent = quantities[f.name];
+
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.addEventListener("click", () =>
+            changeQuantity(f.name, 1)
+        );
+
+        counter.append(minus, count, plus);
+        row.append(name, counter);
+        builder.append(row);
+    });
+
+    const total = selected.reduce(
+        (sum, f) => sum + quantities[f.name], 0
+    );
+
+    const totalText = document.createElement("div");
+    totalText.className = "total";
+    totalText.textContent = total + " flowers selected ♡";
+
+    builder.append(totalText);
+
+    const view = document.createElement("button");
+    view.className = "primary";
+    view.textContent = "VIEW MY BOUQUET";
+    view.addEventListener("click", showBouquet);
+
+    builder.append(view);
+}
+
+function showBouquet() {
+
+    const selected = flowers.filter(
+        f => (quantities[f.name] || 0) > 0
+    );
+
+    if (!selected.length) {
+        showToast("Choose some flowers first!");
+        return;
+    }
+
+    const summary = selected.map(
+        f => f.name + " × " + quantities[f.name]
+    ).join("\n");
+
+    alert("YOUR BLOOM BOUQUET ♡\n\n" + summary);
+}
+
+function previewLetter() {
+
+    const sender = document.getElementById("sender").value.trim();
+    const receiver = document.getElementById("receiver").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!sender || !receiver || !message) {
+        showToast("Please fill in all three fields.");
+        return;
+    }
+
+    const preview = document.getElementById("letterPreview");
+
+    preview.textContent =
+        "Dear " + receiver + ",\n\n" +
+        message + "\n\n" +
+        "With love,\n" + sender + " ♡";
+
+    preview.classList.remove("hidden");
+    document.getElementById("shareBtn").classList.remove("hidden");
+}
+
+async function shareLetter() {
+
+    const text = document.getElementById("letterPreview").textContent;
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "A little letter for you",
+                text: text
+            });
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                showToast("Sharing unavailable.");
+            }
+        }
+    } else {
+        showToast("Sharing is not supported on this device.");
+    }
+}
+
+document.getElementById("enterBtn").addEventListener("click", () => {
+
+    const intro = document.getElementById("intro");
+
+    intro.style.opacity = "0";
+    intro.style.visibility = "hidden";
+});
+
+document.getElementById("backBtn").addEventListener(
+    "click", closeDetails
+);
+
+document.getElementById("detailAdd").addEventListener("click", () => {
+
+    if (selectedFlower) {
+        addFlower(selectedFlower.name);
+        closeDetails();
+    }
+});
+
+document.getElementById("previewBtn").addEventListener(
+    "click", previewLetter
+);
+
+document.getElementById("shareBtn").addEventListener(
+    "click", shareLetter
+);
+
+document.getElementById("categories").addEventListener("click", event => {
+
+    const button = event.target.closest("[data-category]");
+
+    if (!button) return;
+
+    document.querySelectorAll(".category").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    renderFlowers(button.dataset.category);
+});
+
+document.querySelector("nav").addEventListener("click", event => {
+
+    const button = event.target.closest("[data-target]");
+
+    if (!button) return;
+
+    const target = document.getElementById(button.dataset.target);
+
+    if (!target) return;
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
+
+renderFlowers();
+renderBuilder();
+
+</script>
+</body>
+</html>
