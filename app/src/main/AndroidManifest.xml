@@ -1,17 +1,16 @@
 
+
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <application>
-    android:allowBackup="true"
-    android:usesCleartextTraffic="false"
-    android:label="BLOOM"
-    android:icon="@drawable/bloom_icon"
-    android:roundIcon="@drawable/bloom_icon"
-    android:theme="@android:style/Theme.Material.Light.NoActionBar"
-    android:supportsRtl="true">
+    <application
+        android:allowBackup="true"
+        android:usesCleartextTraffic="false"
+        android:label="BLOOM"
+        android:icon="@drawable/bloom_icon"
+        android:roundIcon="@drawable/bloom_icon"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:supportsRtl="true">
 
